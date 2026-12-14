@@ -41,7 +41,3 @@ Wrapped in one IIFE:
 | `aligner()` | Synthetic waveform with word and IPA phone tiers, in TextGrid style, for a Bangla sentence. A playhead highlights the active segments. |
 
 Canvas animations pause when they are off screen.
-
-## Credits
-
-`promise-net.png` is from [kamruleee51/PROMISENet](https://github.com/kamruleee51/PROMISENet) (MIT license).
