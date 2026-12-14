@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mosharof Hossain · AI Engineer & Researcher</title>
+  <meta name="description" content="Mosharof Hossain: AI engineer and researcher working on medical image segmentation, Bangla speech technology and learning-based systems. Author of PROMISE-Net.">
+  <meta property="og:title" content="Mosharof Hossain · AI Engineer & Researcher">
+  <meta property="og:description" content="Medical image segmentation, Bangla speech technology and learning-based systems.">
+  <meta property="og:image" content="assets/img/promise-net.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Noto+Sans+Bengali:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      var t = localStorage.getItem("theme") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Home"><span class="brand-mark">MH</span><span class="brand-name">Mosharof Hossain</span></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#about">About</a>
+    <a href="#interests">Interests</a>
+    <a href="#work">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle theme">
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="pulse-dot"></span> Open to PhD opportunities · Fall 2027</p>
+      <h1>Hi, I'm <span class="grad">Mosharof Hossain</span>.</h1>
+      <p class="lede">I build learning systems that see, listen and act: <strong>prompt-guided medical image segmentation</strong>, <strong>Bangla speech technology</strong>, and production AI. I'm an AI Engineer in Dhaka and an EEE graduate of KUET.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#work">See my work</a>
+        <a class="btn ghost" href="https://arxiv.org/abs/2608.20229" target="_blank" rel="noopener">Read PROMISE-Net ↗</a>
+      </div>
+      <div class="social-row">
+        <a href="https://github.com/mosharof24" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
+        <a href="https://www.linkedin.com/in/mosharof24/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="https://huggingface.co/chaos24" target="_blank" rel="noopener" aria-label="Hugging Face"><span class="hf">🤗</span></a>
+        <a href="mailto:mosharof28ndc@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg></a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-ring">
+        <!-- To use a photo: put it at assets/img/profile.jpg and replace the div below with
+             <img class="avatar" src="assets/img/profile.jpg" alt="Mosharof Hossain"> -->
+        <div class="avatar avatar-initials" role="img" aria-label="Mosharof Hossain">MH</div>
+        <span class="orbit o1">PyTorch</span>
+        <span class="orbit o2">Segmentation</span>
+        <span class="orbit o3">বাংলা ASR</span>
+        <span class="orbit o4">LLMs</span>
+      </div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span class="num" data-count="1">0</span><span class="lbl">first-author paper<br>(arXiv 2026)</span></div>
+    <div class="stat"><span class="num" data-count="4">0</span><span class="lbl">imaging datasets<br>in PROMISE-Net</span></div>
+    <div class="stat"><span class="num" data-count="19.6" data-dec="1" data-suffix=" h">0</span><span class="lbl">Bangla speech used to<br>train my forced aligner</span></div>
+    <div class="stat"><span class="num" data-count="64.8" data-dec="1" data-suffix="k">0</span><span class="lbl">entries in the Bangla<br>pronunciation dictionary</span></div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="section">
+  <div class="section-head reveal">
+    <p class="kicker">01 · About</p>
+    <h2>From soldering robots to training models</h2>
+  </div>
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>My interest in machines that act on their own started at <strong>Khulna University of Engineering &amp; Technology (KUET)</strong>, where friends and I built line-follower, obstacle-avoiding and soccer robots on Arduino, ESP32, STM32 and Raspberry Pi. We took them to inter-university competitions and learned that a robot that runs smoothly on a practice track behaves very differently once the surface, lighting or battery changes.</p>
+      <p>That question of reliability followed me into AI. As a research assistant under <a href="https://profiles.imperial.ac.uk/k.hasan22" target="_blank" rel="noopener">Dr Md Kamrul Hasan</a> (KUET; Imperial College London), I built <strong>PROMISE-Net</strong>, which feeds a clinician's prompt into every stage of a segmentation network instead of fusing it once at the input. The lesson I kept from that work: a guidance signal works best when it is built into the whole system.</p>
+      <p>Today I work as an <strong>AI Engineer</strong> on production systems for Bangla: speech recognition, text-to-speech, LLM pipelines over call-centre transcripts, and time-series forecasting. On the side I implement RL and generative models from scratch to understand them from first principles.</p>
+    </div>
+    <aside class="about-card reveal">
+      <h3>At a glance</h3>
+      <ul class="facts">
+        <li><span>Now</span>AI Engineer · Brain Station-23 / Banglalink</li>
+        <li><span>Degree</span>B.Sc. EEE, KUET · CGPA 3.64/4.00 · thesis A+</li>
+        <li><span>Research</span>Medical image segmentation, speech</li>
+        <li><span>Based in</span>Dhaka, Bangladesh</li>
+        <li><span>Languages</span>Bengali (native), English (professional)</li>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= INTERESTS ================= -->
+<section id="interests" class="section alt">
+  <div class="section-head reveal">
+    <p class="kicker">02 · Interests</p>
+    <h2>What I want to understand</h2>
+  </div>
+  <div class="interest-grid">
+    <article class="interest reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path class="draw" d="M14 26c4-8 8 6 12-2s6 4 8 0"/><rect x="15" y="15" width="18" height="18" rx="2" stroke-dasharray="3 3"/></svg>
+      <h3>Medical image analysis</h3>
+      <p>Interactive, prompt-guided segmentation that works across organs and imaging modalities.</p>
+    </article>
+    <article class="interest reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path class="wave" d="M6 24h4l3-8 4 16 4-22 4 28 4-20 4 12 3-6h6"/></svg>
+      <h3>Speech &amp; language for Bangla</h3>
+      <p>ASR, TTS and forced alignment for a language spoken by 270M+ people but still low-resource for AI.</p>
+    </article>
+    <article class="interest reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="30" r="5"/><circle cx="34" cy="30" r="5"/><path d="M24 10v8M19 18h10l3 7H16z"/><path class="spin" d="M24 34a10 10 0 1 0 0-20" stroke-dasharray="4 4"/></svg>
+      <h3>Safe autonomous systems</h3>
+      <p>Learning-based and safety-critical control: how groups of robots can be trusted to act on their own.</p>
+    </article>
+    <article class="interest reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="14" r="3"/><circle cx="10" cy="34" r="3"/><circle cx="24" cy="10" r="3"/><circle cx="24" cy="24" r="3"/><circle cx="24" cy="38" r="3"/><circle cx="38" cy="24" r="3"/><path d="M13 14l8-3M13 14l8 10M13 34l8-10M13 34l8 4M27 10l8 13M27 24h8M27 38l8-13"/></svg>
+      <h3>Generative models &amp; RL</h3>
+      <p>Diffusion, VAEs, GANs, Mamba, PPO and DPO, implemented from scratch to understand how they learn.</p>
+    </article>
+    <article class="interest reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 8c-6 0-10 4-10 9-4 1-6 5-4 9-2 4 1 9 6 9 1 3 4 5 8 5s7-2 8-5c5 0 8-5 6-9 2-4 0-8-4-9 0-5-4-9-10-9z"/><path class="draw" d="M24 12v28M18 20l6 4 6-4M18 30l6-3 6 3"/></svg>
+      <h3>Biology-inspired computing</h3>
+      <p>Neuromorphic and brain-inspired computation, and models of living systems.</p>
+    </article>
+    <article class="interest reveal">
+      <svg class="ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M6 40V8"/><path class="draw" d="M8 34c6 0 6-14 12-14s6 8 12 8 6-16 10-18"/><circle cx="20" cy="20" r="2"/><circle cx="32" cy="28" r="2"/></svg>
+      <h3>Data-driven modeling</h3>
+      <p>Learning the behavior of dynamic and physical systems from data, from telecom traffic to physical processes.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ================= FEATURED WORK ================= -->
+<section id="work" class="section">
+  <div class="section-head reveal">
+    <p class="kicker">03 · Featured work</p>
+    <h2>Research &amp; open models</h2>
+  </div>
+
+  <!-- PROMISE-Net -->
+  <article class="feature reveal">
+    <div class="feature-head">
+      <div>
+        <p class="tag-line"><span class="pill">First-author paper</span><span class="pill soft">Under review · 2026</span></p>
+        <h3>PROMISE-Net</h3>
+        <p class="subtitle">Prompt-Conditioned Channel Attention for Hierarchical Feature Modulation toward Anatomy-Agnostic Segmentation</p>
+        <p class="authors"><strong>Mosharof Hossain</strong>, Md Rabiul Islam, Limon Halder, Erchin Serpedin, Md Kamrul Hasan</p>
+      </div>
+      <div class="link-col">
+        <a class="btn small primary" href="https://arxiv.org/abs/2608.20229" target="_blank" rel="noopener">arXiv ↗</a>
+        <a class="btn small ghost" href="https://github.com/kamruleee51/PROMISENet" target="_blank" rel="noopener">Code ↗</a>
+        <button class="btn small ghost" id="bibBtn" type="button">Copy BibTeX</button>
+      </div>
+    </div>
+
+    <div class="feature-body">
+      <div class="feature-copy">
+        <p>Interactive segmentation models usually merge the user's hint (a bounding box) with the image <em>once</em>, at the input, so its influence fades deeper in the network. PROMISE-Net adds a <strong>Prompt-Conditioned Channel Attention (PCCA)</strong> block that re-weights feature channels using the prompt at <strong>every encoder and decoder stage</strong>.</p>
+        <ul class="ticks">
+          <li>Two variants: <strong>PROMISE-CNN</strong> (U-Net) and <strong>PROMISE-Txformer</strong> (UNETR)</li>
+          <li>Prompt encoder with Fourier positional encoding and learnable channel lookup vectors</li>
+          <li>Evaluated with DSC, IoU, HD95, FNR and FPR</li>
+        </ul>
+        <div class="datasets">
+          <div class="ds"><span class="ds-mod">Dermoscopy</span><span class="ds-name">ISIC-2017</span><span class="ds-task">skin lesion</span></div>
+          <div class="ds"><span class="ds-mod">Endoscopy</span><span class="ds-name">Kvasir-SEG</span><span class="ds-task">polyp</span></div>
+          <div class="ds"><span class="ds-mod">Endoscopy</span><span class="ds-name">Kvasir-Instrument</span><span class="ds-task">surgical tool</span></div>
+          <div class="ds"><span class="ds-mod">Echocardiography</span><span class="ds-name">CAMUS</span><span class="ds-task">LV · MYO · LA</span></div>
+        </div>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-top">
+          <span class="demo-title">Try it: draw a box prompt</span>
+          <button class="chip-btn" id="segReset" type="button">Reset</button>
+        </div>
+        <canvas id="segCanvas" width="480" height="340" aria-label="Interactive demo: drag a box around a lesion to segment it"></canvas>
+        <p class="demo-note">Drag a box around a lesion. The box tells the model <em>which</em> structure you mean, so only the lesion inside it is segmented. This is a toy illustration that runs in your browser, not the trained network.</p>
+      </div>
+    </div>
+
+    <figure class="arch">
+      <img src="assets/img/promise-net.png" alt="PROMISE-Net architecture: an encoder-decoder with Prompt-Conditioned Channel Attention blocks at every stage, fed by a prompt encoder from the user's bounding box" loading="lazy">
+      <figcaption>The PROMISE-Net framework: PCCA blocks (top) modulate every encoder and decoder stage using features from the prompt encoder (bottom).</figcaption>
+    </figure>
+  </article>
+
+  <!-- Bangla MFA -->
+  <article class="feature reveal">
+    <div class="feature-head">
+      <div>
+        <p class="tag-line"><span class="pill amber">Open model · Hugging Face</span><span class="pill soft">2026</span></p>
+        <h3>Bangla forced aligner</h3>
+        <p class="subtitle">An acoustic model, G2P model and pronunciation dictionary that let the Montreal Forced Aligner work on Bengali speech</p>
+      </div>
+      <div class="link-col">
+        <a class="btn small primary amber" href="https://huggingface.co/chaos24/montreal_forced_aligner_bangla" target="_blank" rel="noopener">Model card ↗</a>
+      </div>
+    </div>
+
+    <div class="feature-body rev">
+      <div class="feature-copy">
+        <p>Give it a <code>.wav</code> file and its Bangla transcript and it returns a Praat <strong>TextGrid</strong>, giving the start and end time of every word and every IPA phone. Time-aligned data like this is what you need to train TTS voices, build pronunciation tools, and clean ASR corpora.</p>
+        <div class="pipeline" aria-label="Training pipeline">
+          <span>Monophone</span><i></i><span>Triphone</span><i></i><span>LDA + MLLT</span><i></i><span>SAT</span>
+        </div>
+        <div class="mini-stats">
+          <div><b>19,965</b><span>utterances</span></div>
+          <div><b>508</b><span>speakers</span></div>
+          <div><b>≈19.6 h</b><span>OpenSLR Bengali</span></div>
+          <div><b>81</b><span>IPA phones</span></div>
+        </div>
+        <pre class="code"><code><span class="c"># align one file</span>
+python align.py my_audio.wav my_audio.lab out/my_audio.TextGrid</code></pre>
+      </div>
+
+      <div class="demo-card">
+        <div class="demo-top">
+          <span class="demo-title">What the output looks like</span>
+          <button class="chip-btn" id="alignToggle" type="button">Pause</button>
+        </div>
+        <div class="align-wrap">
+          <canvas id="waveCanvas" width="560" height="140" aria-hidden="true"></canvas>
+          <div class="tier-label">words</div>
+          <div class="tier" id="wordTier"></div>
+          <div class="tier-label">phones (IPA)</div>
+          <div class="tier phones" id="phoneTier"></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
+        <p class="demo-note">"আমি বাংলায় কথা বলি" (<em>I speak in Bangla</em>). The waveform is synthetic; the word and phone tiers show the TextGrid format the aligner writes.</p>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ================= PROJECTS ================= -->
+<section id="projects" class="section alt">
+  <div class="section-head reveal">
+    <p class="kicker">04 · More projects</p>
+    <h2>Things I've built</h2>
+  </div>
+  <div class="proj-grid">
+    <a class="proj reveal" href="https://github.com/mosharof24/MultiModal-RAG-Chat_with_video" target="_blank" rel="noopener">
+      <div class="proj-art art-video"><span></span><span></span><span></span><b>▶</b></div>
+      <h3>Chat with Video <em>↗</em></h3>
+      <p>Multimodal RAG: ask questions about a video. Frames and transcripts are embedded and retrieved for a vision-language model.</p>
+      <div class="tags"><span>BridgeTower</span><span>LLaVA</span><span>Whisper</span><span>ChromaDB</span></div>
+    </a>
+    <a class="proj reveal" href="https://github.com/mosharof24/Foundation-of-GenAI" target="_blank" rel="noopener">
+      <div class="proj-art art-gen"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h3>Foundation of GenAI <em>↗</em></h3>
+      <p>Implementing generative models and RL algorithms from scratch to learn how they actually work.</p>
+      <div class="tags"><span>Diffusion</span><span>VAE</span><span>GAN</span><span>Mamba</span><span>PPO</span><span>DPO</span></div>
+    </a>
+    <div class="proj reveal">
+      <div class="proj-art art-speech"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h3>Bangla speech in production</h3>
+      <p>Fine-tuned Whisper-based ASR and text-to-speech models for Bangla, plus LLM query and intent classification on real call-centre transcripts.</p>
+      <div class="tags"><span>Whisper</span><span>TTS</span><span>LLMs</span><span>Industry</span></div>
+    </div>
+    <div class="proj reveal">
+      <div class="proj-art art-ts"><svg viewBox="0 0 200 70" preserveAspectRatio="none"><path class="ts-real" d="M0 50 L15 42 L30 46 L45 30 L60 36 L75 22 L90 30 L105 18"/><path class="ts-pred" d="M105 18 L120 26 L135 14 L150 22 L165 10 L180 18 L200 8"/><path class="ts-band" d="M105 18 L120 18 L135 6 L150 12 L165 0 L180 6 L200 0 L200 18 L180 30 L165 22 L150 32 L135 24 L120 34 L105 18Z"/></svg></div>
+      <h3>Telecom time-series forecasting</h3>
+      <p>A forecasting pipeline for transaction throughput on telecom data, deployed in production.</p>
+      <div class="tags"><span>Forecasting</span><span>MLOps</span><span>FastAPI</span></div>
+    </div>
+    <div class="proj reveal">
+      <div class="proj-art art-robot"><div class="track"></div><div class="bot"></div></div>
+      <h3>Autonomous robots</h3>
+      <p>Line-follower, obstacle-avoiding and soccer robots with IMU-based motion sensing. <strong>1st place</strong> at the Open Intra-KUET Line Follower Robot Competition (team).</p>
+      <div class="tags"><span>Arduino</span><span>ESP32</span><span>STM32</span><span>Raspberry Pi</span></div>
+    </div>
+    <div class="proj reveal">
+      <div class="proj-art art-car"><div class="road"></div><div class="car"></div><div class="flag">FSAE Japan '23</div></div>
+      <h3>Team Kilo Flight · Formula Student</h3>
+      <p>Co-lead for electrical control and the battery management system. Part of the <strong>first team from Bangladesh</strong> to pass technical inspection at Formula SAE Japan 2023.</p>
+      <div class="tags"><span>BMS</span><span>EV control</span><span>Safety</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= JOURNEY ================= -->
+<section id="journey" class="section">
+  <div class="section-head reveal">
+    <p class="kicker">05 · Journey</p>
+    <h2>Timeline</h2>
+  </div>
+  <ol class="timeline">
+    <li class="reveal"><span class="t-date">2017 – 2019</span><div class="t-card"><span class="t-type edu">Education</span><h3>HSC, Notre Dame College, Dhaka</h3><p>GPA 5.00 / 5.00</p></div></li>
+    <li class="reveal"><span class="t-date">2019 – 2025</span><div class="t-card"><span class="t-type edu">Education</span><h3>B.Sc. Electrical &amp; Electronic Engineering, KUET</h3><p>CGPA 3.64 / 4.00, thesis on medical image segmentation (A+). Coursework in control systems, signals &amp; systems, DSP, digital image processing, biomedical instrumentation.</p></div></li>
+    <li class="reveal"><span class="t-date">2023</span><div class="t-card"><span class="t-type lead">Milestone</span><h3>Formula SAE Japan with Team Kilo Flight</h3><p>Co-led electrical control &amp; BMS; first Bangladeshi team to pass technical inspection.</p></div></li>
+    <li class="reveal"><span class="t-date">Mar 2024 – Aug 2025</span><div class="t-card"><span class="t-type lead">Leadership</span><h3>General Secretary, IEEE KUET Student Branch</h3><p>Organized hackathons and national competitions, instructed workshops, volunteered at IEEE international conferences.</p></div></li>
+    <li class="reveal"><span class="t-date">Jun 2024 – Sep 2025</span><div class="t-card"><span class="t-type res">Research</span><h3>Research Assistant, Medical Image Analysis, KUET</h3><p>Supervised by Dr Md Kamrul Hasan. Took PROMISE-Net from problem formulation and experiments to the manuscript.</p></div></li>
+    <li class="reveal"><span class="t-date">Dec 2025 – now</span><div class="t-card"><span class="t-type work">Industry</span><h3>AI Engineer, Brain Station-23 · Banglalink</h3><p>Bangla ASR &amp; TTS, LLM pipelines for call-centre transcripts, production forecasting, ML inference APIs for enterprise clients.</p></div></li>
+    <li class="reveal"><span class="t-date">2026</span><div class="t-card"><span class="t-type res">Open source</span><h3>PROMISE-Net on arXiv · Bangla aligner on Hugging Face</h3><p>Paper (arXiv:2608.20229) and code released; Bangla forced-alignment models published.</p></div></li>
+    <li class="reveal future"><span class="t-date">2027 →</span><div class="t-card"><span class="t-type next">Next</span><h3>PhD research</h3><p>Looking for a PhD position starting September 2027.</p></div></li>
+  </ol>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section id="skills" class="section alt">
+  <div class="section-head reveal">
+    <p class="kicker">06 · Toolbox</p>
+    <h2>Skills</h2>
+  </div>
+  <div class="skill-groups">
+    <div class="skill-group reveal">
+      <h3>Programming &amp; tools</h3>
+      <div class="chips"><span>Python</span><span>PyTorch</span><span>TensorFlow</span><span>Hugging Face</span><span>LangChain</span><span>LangGraph</span><span>OpenCV</span><span>FastAPI</span><span>Docker</span><span>Git</span><span>Linux</span><span>MATLAB</span><span>C/C++</span></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Machine learning</h3>
+      <div class="chips"><span>Medical image segmentation</span><span>CNNs</span><span>Transformers</span><span>State-space models</span><span>LLM fine-tuning</span><span>RAG</span><span>Speech recognition</span><span>TTS</span><span>Diffusion · VAE · GAN</span><span>RL (PPO, DPO)</span><span>Time-series</span></div>
+    </div>
+    <div class="skill-group reveal">
+      <h3>Engineering foundations</h3>
+      <div class="chips"><span>Signal &amp; image processing</span><span>Control systems</span><span>Numerical methods</span><span>Statistics</span><span>Arduino</span><span>ESP32</span><span>STM32</span><span>Raspberry Pi</span><span>IMU sensors</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="section contact">
+  <div class="contact-card reveal">
+    <p class="kicker">07 · Contact</p>
+    <h2>Let's talk research</h2>
+    <p>I'm happy to hear about PhD positions, research collaborations, or Bangla speech and medical imaging problems.</p>
+    <a class="btn primary big" href="mailto:mosharof28ndc@gmail.com">mosharof28ndc@gmail.com</a>
+    <div class="contact-links">
+      <a href="https://github.com/mosharof24" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/mosharof24/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://huggingface.co/chaos24" target="_blank" rel="noopener">Hugging Face</a>
+      <a href="https://arxiv.org/abs/2608.20229" target="_blank" rel="noopener">arXiv</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <p>© <span id="year"></span> Mosharof Hossain · Built with plain HTML, CSS &amp; JS · Hosted on GitHub Pages</p>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
