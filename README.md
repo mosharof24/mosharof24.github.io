@@ -1,56 +1,47 @@
-# Mosharof Hossain · Personal website
+# mosharof24.github.io
 
-A static one-page site (HTML, CSS, JavaScript) with no build step. It works as-is on GitHub Pages.
+Static personal website. Plain HTML, CSS and JavaScript, with no frameworks, dependencies or build step.
+
+## Files
 
 ```
-index.html              page content
-assets/css/style.css    styles (dark and light theme)
-assets/js/main.js       animations and interactive demos
-assets/img/             architecture figure, favicon (add profile.jpg here)
-.nojekyll               tells GitHub Pages to serve files as-is
+index.html                  page markup and content
+assets/css/style.css        styles, dark and light themes, responsive layout
+assets/js/main.js           interactions, animations and canvas demos
+assets/img/promise-net.png  PROMISE-Net architecture figure
+assets/img/favicon.svg      site icon
+.nojekyll                   serve files as-is on GitHub Pages
 ```
 
-## Publish on GitHub Pages
+## index.html
 
-1. Create a public repository named **`mosharof24.github.io`** on GitHub (it must match your username exactly).
-2. In this folder, run:
+Single page with these sections: hero, about, interests, featured work (PROMISE-Net, Bangla forced aligner), projects, timeline, skills, contact. An inline script in `<head>` applies the saved or system theme before first paint. Fonts are loaded from Google Fonts: Inter, Space Grotesk, Noto Sans Bengali and JetBrains Mono.
 
-   ```bash
-   git init
-   git add .
-   git commit -m "Personal website"
-   git branch -M main
-   git remote add origin https://github.com/mosharof24/mosharof24.github.io.git
-   git push -u origin main
-   ```
+## assets/css/style.css
 
-3. On GitHub, open **Settings → Pages**. Under *Build and deployment*, choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save.
-4. After a minute or two the site is live at **https://mosharof24.github.io**.
+- Theme colors are CSS custom properties on `:root`, overridden by `[data-theme="light"]`.
+- Layout uses CSS Grid, with breakpoints at 960px and 760px.
+- `.reveal` elements fade in when `main.js` adds the `.in` class.
+- Project card artwork is CSS-only animation using keyframes and `offset-path`.
+- `prefers-reduced-motion` turns off all animation.
 
-If you use a different repository name (for example `website`), the site is served at `https://mosharof24.github.io/website/`. All paths are relative, so this also works.
+## assets/js/main.js
 
-## Preview locally
+Wrapped in one IIFE:
 
-Open `index.html` in a browser, or run a small server:
+| Part | What it does |
+|---|---|
+| Theme | Toggles `data-theme` on `<html>` and stores the choice in `localStorage` |
+| Navigation | Mobile menu toggle; marks the active section link with `IntersectionObserver` |
+| Reveal and counters | Fades sections in on scroll; counts up the `[data-count]` stats |
+| BibTeX | Copies the citation to the clipboard |
+| Figure zoom | Click the architecture figure to view it full screen; press Esc to close |
+| `hero()` | Canvas particle network that reacts to the pointer |
+| `segDemo()` | Procedurally generated lesion image. Dragging a box applies an Otsu threshold inside the box, keeps the largest connected component, and reveals the mask with a white contour. |
+| `aligner()` | Synthetic waveform with word and IPA phone tiers, in TextGrid style, for a Bangla sentence. A playhead highlights the active segments. |
 
-```bash
-python -m http.server 8000   # then visit http://localhost:8000
-```
+Canvas animations pause when they are off screen.
 
-## Common edits
+## Credits
 
-- **Add your photo:** save it as `assets/img/profile.jpg` (square, about 600×600). In `index.html`, replace
-  `<div class="avatar avatar-initials" ...>MH</div>` with
-  `<img class="avatar" src="assets/img/profile.jpg" alt="Mosharof Hossain">`.
-- **Add a CV download:** put a PDF in `assets/` and add a button in the hero, for example
-  `<a class="btn ghost" href="assets/CV_Mosharof_Hossain.pdf">Download CV</a>`.
-  Remove your phone number from the public copy.
-- **Add a GIF or video of your work:** put the file in `assets/img/` and add
-  `<img src="assets/img/demo.gif" alt="...">` or `<video src="assets/img/demo.mp4" autoplay muted loop playsinline></video>` inside any project card.
-- **Update the paper status:** search `index.html` for "Under review" once PROMISE-Net is accepted.
-
-## Notes
-
-- The segmentation demo is a toy: a threshold inside the drawn box, computed in the browser. It is labeled as an illustration, not the trained network.
-- The aligner waveform is synthetic. The word and phone tiers show the TextGrid format the real model writes.
-- The PROMISE-Net figure comes from the [PROMISENet repository](https://github.com/kamruleee51/PROMISENet) (MIT license).
+`promise-net.png` is from [kamruleee51/PROMISENet](https://github.com/kamruleee51/PROMISENet) (MIT license).
