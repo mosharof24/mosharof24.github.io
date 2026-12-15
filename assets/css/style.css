@@ -116,6 +116,7 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .grad { background: linear-gradient(100deg, var(--accent), var(--accent-3) 55%, var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .lede { font-size: clamp(1.05rem, 1.6vw, 1.2rem); color: var(--muted); max-width: 40em; }
 .lede strong { color: var(--text); font-weight: 600; }
+.tagline .sep { color: var(--accent); margin: 0 .55rem; font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; margin: 1.8rem 0 1.4rem; }
 .social-row { display: flex; gap: .7rem; }
 .social-row a { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); color: var(--muted); transition: color .2s, transform .2s, border-color .2s; }
@@ -219,7 +220,35 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .demo-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: .7rem; }
 .demo-title { font: 600 .9rem var(--display); }
 .demo-note { font-size: .82rem; color: var(--muted); margin: .7rem 0 0; }
-#segCanvas { width: 100%; height: auto; border-radius: 12px; cursor: crosshair; touch-action: none; display: block; background: #2a1a14; }
+/* Segmentation flow: input + box -> PROMISE-Net -> mask -> overlay */
+.feature-body .datasets { align-self: center; }
+.segflow { margin-top: 2rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem; }
+.sf-head, .sf-row { display: grid; grid-template-columns: 1fr 9.5rem 1fr 1fr; gap: .9rem; align-items: center; }
+.sf-head span { font: 500 .72rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.sf-row { margin-top: .6rem; }
+.sf-row + .sf-row { margin-top: 1.4rem; }
+.sf-label { grid-column: 1 / -1; margin: 0; font-size: .85rem; color: var(--muted); }
+.sf-label b { color: var(--text); font-family: var(--display); }
+.sf-img { position: relative; margin: 0; border-radius: 10px; overflow: hidden; aspect-ratio: 4 / 3; background: #000; border: 1px solid var(--border); }
+.sf-img img { width: 100%; height: 100%; object-fit: cover; }
+.sf-box { position: absolute; border: 2px dashed #fde68a; border-radius: 3px; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.sf-box i { position: absolute; left: -2px; top: -1.45rem; font: 600 .66rem var(--mono); font-style: normal; color: #241500; background: #fde68a; padding: .1rem .4rem; border-radius: 4px 4px 0 0; white-space: nowrap; }
+.sf-box.label-in i { top: 0; left: 0; border-radius: 0 0 4px 0; }
+.sf-model { display: flex; align-items: center; gap: .3rem; }
+.sf-arrow { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--accent)); position: relative; min-width: 10px; }
+.sf-arrow::after { content: ""; position: absolute; right: -2px; top: -4px; border: 5px solid transparent; border-left-color: var(--accent); }
+.sf-chip { font: 600 .74rem var(--mono); padding: .45rem .6rem; border-radius: 8px; color: var(--accent-ink); background: var(--accent); white-space: nowrap; }
+
+/* looping animation once visible: box draws -> model runs -> mask -> overlay */
+.segflow.play .sf-box { animation: sfBox 7s ease-in-out infinite; }
+.segflow.play .sf-chip { animation: sfChip 7s ease-in-out infinite; }
+.segflow.play .sf-mask img { animation: sfMask 7s ease-in-out infinite; }
+.segflow.play .sf-ov img { animation: sfOv 7s ease-in-out infinite; }
+.segflow.play .sf-row + .sf-row * { animation-delay: .35s; }
+@keyframes sfBox { 0% { clip-path: inset(0 100% 100% 0); opacity: 0; } 4% { opacity: 1; } 16%, 92% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { opacity: 0; } }
+@keyframes sfChip { 0%, 20% { box-shadow: 0 0 0 0 transparent; filter: brightness(.75); } 28% { box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 25%, transparent); filter: brightness(1.1); } 38%, 100% { box-shadow: 0 0 0 0 transparent; filter: none; } }
+@keyframes sfMask { 0%, 30% { opacity: 0; transform: scale(.96); } 42%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes sfOv { 0%, 44% { opacity: 0; } 56%, 92% { opacity: 1; } 100% { opacity: 0; } }
 
 .arch { margin: 2.2rem 0 0; background: #fff; border-radius: var(--radius); padding: 1rem; border: 1px solid var(--border); }
 .arch img { margin: 0 auto; border-radius: 8px; cursor: zoom-in; }
@@ -375,6 +404,11 @@ body { overflow-x: hidden; }
   .timeline li { grid-template-columns: 1fr; gap: .3rem; padding-left: 2rem; }
   .timeline li::before { left: 1px; top: .25rem; }
   .t-date { text-align: left; padding-top: 0; }
+  .sf-head { display: none; }
+  .sf-row { grid-template-columns: 1fr 1fr; }
+  .sf-in, .sf-model { grid-column: 1 / -1; }
+  .sf-model { justify-content: center; }
+  .sf-arrow { flex: 0 0 40px; }
   .orbit { font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mosharof Hossain · AI Engineer & Researcher</title>
-  <meta name="description" content="Mosharof Hossain: AI engineer and researcher working on medical image segmentation, Bangla speech technology and learning-based systems. Author of PROMISE-Net.">
+  <meta name="description" content="Mosharof Hossain: PhD aspirant and AI engineer. Computer vision, NLP, image processing, control systems, robotics, localization and mapping.">
   <meta property="og:title" content="Mosharof Hossain · AI Engineer & Researcher">
-  <meta property="og:description" content="Medical image segmentation, Bangla speech technology and learning-based systems.">
+  <meta property="og:description" content="PhD aspirant and AI engineer: computer vision, NLP, image processing, control systems, robotics, localization and mapping.">
   <meta property="og:image" content="assets/img/promise-net.png">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -53,10 +53,10 @@
     <div class="hero-text">
       <p class="eyebrow"><span class="pulse-dot"></span> Open to PhD opportunities · Fall 2027</p>
       <h1>Hi, I'm <span class="grad">Mosharof Hossain</span>.</h1>
-      <p class="lede">I build learning systems that see, listen and act: <strong>prompt-guided medical image segmentation</strong>, <strong>Bangla speech technology</strong>, and production AI. I'm an AI Engineer in Dhaka and an EEE graduate of KUET.</p>
+      <p class="lede tagline"><strong>PhD Aspirant</strong><span class="sep">|</span><strong>AI Engineer</strong><span class="sep">|</span>Computer Vision, NLP, Image Processing, Control Systems, Robotics, Localization and Mapping</p>
       <div class="cta-row">
         <a class="btn primary" href="#work">See my work</a>
-        <a class="btn ghost" href="https://arxiv.org/abs/2608.20229" target="_blank" rel="noopener">Read PROMISE-Net ↗</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
       </div>
       <div class="social-row">
         <a href="https://github.com/mosharof24" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></a>
@@ -181,22 +181,40 @@
           <li>Prompt encoder with Fourier positional encoding and learnable channel lookup vectors</li>
           <li>Evaluated with DSC, IoU, HD95, FNR and FPR</li>
         </ul>
-        <div class="datasets">
-          <div class="ds"><span class="ds-mod">Dermoscopy</span><span class="ds-name">ISIC-2017</span><span class="ds-task">skin lesion</span></div>
-          <div class="ds"><span class="ds-mod">Endoscopy</span><span class="ds-name">Kvasir-SEG</span><span class="ds-task">polyp</span></div>
-          <div class="ds"><span class="ds-mod">Endoscopy</span><span class="ds-name">Kvasir-Instrument</span><span class="ds-task">surgical tool</span></div>
-          <div class="ds"><span class="ds-mod">Echocardiography</span><span class="ds-name">CAMUS</span><span class="ds-task">LV · MYO · LA</span></div>
-        </div>
       </div>
+      <div class="datasets">
+        <div class="ds"><span class="ds-mod">Dermoscopy</span><span class="ds-name">ISIC-2017</span><span class="ds-task">skin lesion</span></div>
+        <div class="ds"><span class="ds-mod">Endoscopy</span><span class="ds-name">Kvasir-SEG</span><span class="ds-task">polyp</span></div>
+        <div class="ds"><span class="ds-mod">Endoscopy</span><span class="ds-name">Kvasir-Instrument</span><span class="ds-task">surgical tool</span></div>
+        <div class="ds"><span class="ds-mod">Echocardiography</span><span class="ds-name">CAMUS</span><span class="ds-task">LV · MYO · LA</span></div>
+      </div>
+    </div>
 
-      <div class="demo-card">
-        <div class="demo-top">
-          <span class="demo-title">Try it: draw a box prompt</span>
-          <button class="chip-btn" id="segReset" type="button">Reset</button>
-        </div>
-        <canvas id="segCanvas" width="480" height="340" aria-label="Interactive demo: drag a box around a lesion to segment it"></canvas>
-        <p class="demo-note">Drag a box around a lesion. The box tells the model <em>which</em> structure you mean, so only the lesion inside it is segmented. This is a toy illustration that runs in your browser, not the trained network.</p>
+    <div class="segflow" id="segflow">
+      <div class="sf-head">
+        <span>Input + box prompt</span><span></span><span>Segmentation mask</span><span>Overlay</span>
       </div>
+      <div class="sf-row">
+        <p class="sf-label"><b>ISIC-2017</b> · dermoscopy · skin lesion</p>
+        <figure class="sf-img sf-in">
+          <img src="assets/img/seg/isic_input.jpg" alt="Dermoscopy image of a skin lesion" loading="lazy">
+          <span class="sf-box" style="left:23.5%;top:23.3%;width:52.7%;height:53.1%"><i>box prompt</i></span>
+        </figure>
+        <div class="sf-model" aria-hidden="true"><span class="sf-arrow"></span><span class="sf-chip">PROMISE-Net</span><span class="sf-arrow"></span></div>
+        <figure class="sf-img sf-mask"><img src="assets/img/seg/isic_mask.png" alt="Binary segmentation mask of the skin lesion" loading="lazy"></figure>
+        <figure class="sf-img sf-ov"><img src="assets/img/seg/isic_overlay.jpg" alt="Skin lesion with the segmentation mask overlaid" loading="lazy"></figure>
+      </div>
+      <div class="sf-row">
+        <p class="sf-label"><b>Kvasir-SEG</b> · endoscopy · polyp</p>
+        <figure class="sf-img sf-in">
+          <img src="assets/img/seg/kvasir_input.jpg" alt="Colonoscopy image showing a polyp" loading="lazy">
+          <span class="sf-box label-in" style="left:55%;top:6.7%;width:44.8%;height:90.8%"><i>box prompt</i></span>
+        </figure>
+        <div class="sf-model" aria-hidden="true"><span class="sf-arrow"></span><span class="sf-chip">PROMISE-Net</span><span class="sf-arrow"></span></div>
+        <figure class="sf-img sf-mask"><img src="assets/img/seg/kvasir_mask.png" alt="Binary segmentation mask of the polyp" loading="lazy"></figure>
+        <figure class="sf-img sf-ov"><img src="assets/img/seg/kvasir_overlay.jpg" alt="Polyp with the segmentation mask overlaid" loading="lazy"></figure>
+      </div>
+      <p class="demo-note">A box around the target tells the model <em>which</em> structure to segment. Images: ISIC Archive (ISIC_0001769, CC-0) and Kvasir-SEG (Jha et al., 2020). Masks shown are the datasets' reference annotations.</p>
     </div>
 
     <figure class="arch">
