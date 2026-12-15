@@ -9,6 +9,7 @@ index.html                  page markup and content
 assets/css/style.css        styles, dark and light themes, responsive layout
 assets/js/main.js           interactions, animations and canvas demos
 assets/img/promise-net.png  PROMISE-Net architecture figure
+assets/img/seg/             ISIC-2017 and Kvasir-SEG samples: input, mask, overlay (480x360)
 assets/img/favicon.svg      site icon
 .nojekyll                   serve files as-is on GitHub Pages
 ```
@@ -37,7 +38,7 @@ Wrapped in one IIFE:
 | BibTeX | Copies the citation to the clipboard |
 | Figure zoom | Click the architecture figure to view it full screen; press Esc to close |
 | `hero()` | Canvas particle network that reacts to the pointer |
-| `segDemo()` | Procedurally generated lesion image. Dragging a box applies an Otsu threshold inside the box, keeps the largest connected component, and reveals the mask with a white contour. |
+| `segFlow()` | Adds the `play` class to the PROMISE-Net example while it is on screen. CSS then loops the sequence: the box prompt draws, the model chip pulses, the mask and the overlay fade in. |
 | `aligner()` | Synthetic waveform with word and IPA phone tiers, in TextGrid style, for a Bangla sentence. A playhead highlights the active segments. |
 
 Canvas animations pause when they are off screen.
