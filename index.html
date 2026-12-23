@@ -7,7 +7,7 @@
   <meta name="description" content="Mosharof Hossain: PhD aspirant and AI engineer. Computer vision, NLP, image processing, control systems, robotics, localization and mapping.">
   <meta property="og:title" content="Mosharof Hossain · AI Engineer & Researcher">
   <meta property="og:description" content="PhD aspirant and AI engineer: computer vision, NLP, image processing, control systems, robotics, localization and mapping.">
-  <meta property="og:image" content="assets/img/promise-net.png">
+  <meta property="og:image" content="https://mosharof24.github.io/assets/img/portrait.jpg">
   <meta property="og:type" content="website">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,15 +66,20 @@
       </div>
     </div>
     <div class="hero-visual">
-      <div class="avatar-ring">
-        <!-- To use a photo: put it at assets/img/profile.jpg and replace the div below with
-             <img class="avatar" src="assets/img/profile.jpg" alt="Mosharof Hossain"> -->
-        <div class="avatar avatar-initials" role="img" aria-label="Mosharof Hossain">MH</div>
-        <span class="orbit o1">PyTorch</span>
-        <span class="orbit o2">Segmentation</span>
-        <span class="orbit o3">বাংলা ASR</span>
-        <span class="orbit o4">LLMs</span>
-      </div>
+      <figure class="field" data-patch-field data-view="pixels"
+              data-image="assets/img/portrait.jpg" data-points="assets/data/patch-field.json">
+        <div class="field-stage">
+          <img src="assets/img/portrait.jpg" alt="Portrait of Mosharof Hossain" width="1024" height="1024" fetchpriority="high" decoding="async">
+          <canvas aria-hidden="true"></canvas>
+        </div>
+        <figcaption class="field-bar">
+          <div class="segmented" role="group" aria-label="Arrange the portrait by">
+            <button type="button" data-view="pixels" aria-pressed="true">Pixels</button>
+            <button type="button" data-view="features" aria-pressed="false">Features</button>
+          </div>
+          <p class="field-caption" data-field-caption aria-live="polite"></p>
+        </figcaption>
+      </figure>
     </div>
   </div>
   <div class="stats">
@@ -383,5 +388,6 @@ python align.py my_audio.wav my_audio.lab out/my_audio.TextGrid</code></pre>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/main.js"></script>
+<script src="assets/js/patch-field.js" defer></script>
 </body>
 </html>

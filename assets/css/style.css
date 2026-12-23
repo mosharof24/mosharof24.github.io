@@ -125,28 +125,32 @@ svg { stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round
 .hf { font-size: 1.2rem; filter: grayscale(.2); }
 
 .hero-visual { display: grid; place-items: center; }
-.avatar-ring { position: relative; width: min(330px, 72vw); aspect-ratio: 1; display: grid; place-items: center; }
-.avatar-ring::before, .avatar-ring::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--accent) 45%, transparent);
-  animation: spin 40s linear infinite;
-}
-.avatar-ring::after { inset: 13%; border-style: solid; border-color: var(--border); animation-duration: 60s; animation-direction: reverse; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.avatar { width: 62%; aspect-ratio: 1; border-radius: 50%; object-fit: cover; box-shadow: var(--shadow), 0 0 0 6px var(--surface); }
-.avatar-initials {
-  display: grid; place-items: center; font-family: var(--display); font-size: clamp(3rem, 8vw, 4.6rem); font-weight: 700; color: #fff;
-  background: conic-gradient(from 210deg, var(--accent), var(--accent-3), var(--accent-2), var(--accent));
+
+/* Hero portrait: patch field (assets/js/patch-field.js) */
+.field { margin: 0; width: min(440px, 100%); }
+.field-stage {
+  position: relative; aspect-ratio: 1; border-radius: 22px; overflow: hidden;
+  background: radial-gradient(70% 70% at 50% 45%, color-mix(in srgb, var(--accent) 10%, var(--surface)), var(--surface));
+  border: 1px solid var(--border); box-shadow: var(--shadow);
 }
-.orbit {
-  position: absolute; font: 500 .8rem var(--font); padding: .35rem .75rem; border-radius: 999px;
-  background: var(--surface); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow);
-  animation: float 6s ease-in-out infinite;
+.field-stage img, .field-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.field-stage img { object-fit: cover; }
+.field-stage canvas { opacity: 0; transition: opacity .4s; }
+.field.is-live .field-stage canvas { opacity: 1; }
+.field.is-live .field-stage img { visibility: hidden; }
+.field[data-view="features"] .field-stage canvas { cursor: grab; touch-action: none; }
+.field[data-view="features"] .field-stage canvas:active { cursor: grabbing; }
+.field-bar { display: flex; align-items: center; gap: .8rem; margin-top: .8rem; flex-wrap: wrap; }
+.field:not(.is-live) .field-bar { display: none; }
+.segmented { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--surface); border: 1px solid var(--border); }
+.segmented button {
+  font: 600 .82rem var(--font); color: var(--muted); background: transparent; border: 0; cursor: pointer;
+  padding: .4rem .95rem; border-radius: 999px; transition: background .2s, color .2s;
 }
-.orbit.o1 { top: 6%; left: -4%; }
-.orbit.o2 { top: 18%; right: -10%; animation-delay: -1.5s; }
-.orbit.o3 { bottom: 14%; left: -10%; font-family: var(--bn); animation-delay: -3s; }
-.orbit.o4 { bottom: 2%; right: 4%; animation-delay: -4.5s; }
-@keyframes float { 50% { transform: translateY(-10px); } }
+.segmented button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.segmented button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.field-caption { margin: 0; font-size: .8rem; color: var(--muted); flex: 1; min-width: 12rem; }
 
 .stats { position: relative; z-index: 1; max-width: var(--maxw); margin: 3.5rem auto 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
 .stat { background: color-mix(in srgb, var(--surface) 85%, transparent); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.3rem; backdrop-filter: blur(6px); }
@@ -389,7 +393,6 @@ body { overflow-x: hidden; }
   .hero-inner, .about-grid, .feature-body { grid-template-columns: 1fr; }
   .feature-body.rev .demo-card { order: 0; }
   .hero-visual { order: -1; }
-  .avatar-ring { width: min(250px, 64vw); }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .interest-grid, .proj-grid, .skill-groups { grid-template-columns: 1fr 1fr; }
 }
@@ -409,7 +412,6 @@ body { overflow-x: hidden; }
   .sf-in, .sf-model { grid-column: 1 / -1; }
   .sf-model { justify-content: center; }
   .sf-arrow { flex: 0 0 40px; }
-  .orbit { font-size: .7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

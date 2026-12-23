@@ -1,6 +1,6 @@
 # mosharof24.github.io
 
-Static personal website. Plain HTML, CSS and JavaScript, with no frameworks, dependencies or build step.
+Static personal website. Plain HTML, CSS and JavaScript, with no frameworks or build step. The only precomputed asset is the hero's DINOv2 patch data, made once by a Python script.
 
 ## Files
 
@@ -8,9 +8,13 @@ Static personal website. Plain HTML, CSS and JavaScript, with no frameworks, dep
 index.html                  page markup and content
 assets/css/style.css        styles, dark and light themes, responsive layout
 assets/js/main.js           interactions, animations and canvas demos
+assets/js/patch-field.js    WebGL2 hero portrait: Pixels / Features views
+assets/data/patch-field.json  DINOv2 patch positions in 3D (24x24 grid)
+assets/img/portrait.jpg     hero portrait, 1024x1024
 assets/img/promise-net.png  PROMISE-Net architecture figure
 assets/img/seg/             ISIC-2017 and Kvasir-SEG samples: input, mask, overlay (480x360)
 assets/img/favicon.svg      site icon
+tools/build_patch_field.py  builds portrait.jpg and patch-field.json from a photo
 .nojekyll                   serve files as-is on GitHub Pages
 ```
 
@@ -42,3 +46,26 @@ Wrapped in one IIFE:
 | `aligner()` | Synthetic waveform with word and IPA phone tiers, in TextGrid style, for a Bangla sentence. A playhead highlights the active segments. |
 
 Canvas animations pause when they are off screen.
+
+## assets/js/patch-field.js
+
+Draws the portrait as a 24x24 grid of image patches in one instanced WebGL2 draw call (no libraries).
+
+- **Pixels:** the patches form the photo. Background patches drift gently toward the viewer, and patches near the mouse lift.
+- **Features:** each patch flies, with a staggered start, to its position in `patch-field.json`. The cloud rotates on its own and can be dragged.
+- Patches rise toward the camera while keeping their screen position, so the photo never opens seams.
+- If WebGL2 or the data fails to load, the plain `<img>` stays visible.
+
+## tools/build_patch_field.py
+
+```
+uv venv .venv --python 3.12
+uv pip install --python .venv torch --index-url https://download.pytorch.org/whl/cpu
+uv pip install --python .venv transformers scikit-learn pillow
+.venv/Scripts/python tools/build_patch_field.py PHOTO.jpg
+```
+
+1. Crops the photo to a square and writes `assets/img/portrait.jpg`.
+2. Runs `facebook/dinov2-small` at 672x672 (48x48 patch tokens) and average-pools the tokens to 24x24.
+3. L2-normalises the features, reduces them to 50 dimensions with PCA, then to 3D with t-SNE (perplexity 30).
+4. Centres and scales the points, then writes `assets/data/patch-field.json` in row-major order.
