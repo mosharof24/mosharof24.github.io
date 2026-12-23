@@ -20,6 +20,7 @@
   const CAM = 4.0;            // camera distance; at z = 0 the [-1, 1] plane fills the canvas
   const FLIGHT = 2.2;         // seconds for photo <-> feature space
   const CLOUD = 1.05;         // feature cloud scale
+  const PHOTO = 0.8;          // photo size in its view, leaving room for the broken edge
   const CAPTIONS = {
     pixels: "Hover to lift the patches.",
     features: "DINOv2 patch features in 3D (t-SNE). Drag to rotate.",
@@ -37,8 +38,9 @@
   uniform float uGrid, uMix, uTime, uWake;
   uniform mat3 uRot;
   uniform vec3 uPointer;
-  out vec2 vUv; out vec2 vLocal; out float vT; out float vShade;
+  out vec2 vUv; out vec2 vLocal; out float vT; out float vB; out float vShade;
   const float CAM = ${CAM.toFixed(2)};
+  const float PHOTO = ${PHOTO.toFixed(2)};
   const float PI = 3.14159265;
   void main() {
     float cell = 2.0 / uGrid;
@@ -49,22 +51,36 @@
     float t = clamp(uMix * 1.6 - delay * 0.6, 0.0, 1.0);
     t = t * t * t * (t * (6.0 * t - 15.0) + 10.0);
 
-    // at rest: background patches drift gently, patches near the pointer lift
-    float rim = smoothstep(0.55, 1.35, distance(plane, vec2(0.05, -0.05)));
-    float drift = uWake * rim * 0.07 * (0.5 + 0.5 * sin(uTime * 0.6 + aSeed.z * 2.0 * PI));
-    vec2 d = plane - uPointer.xy;
-    float lift = uPointer.z * exp(-dot(d, d) / 0.045) * 0.42;
+    // photo view: the edges break into loose pieces with a ragged boundary
+    float edge = max(abs(plane.x), abs(plane.y));
+    float thr = 0.64 + 0.24 * aSeed.x;
+    float b0 = smoothstep(thr, thr + 0.28, edge);
+    float b = step(0.1, b0) * mix(0.4, 1.0, b0);   // either whole or clearly loose: no hairline seams
+    vec2 side = abs(plane.x) > abs(plane.y) ? vec2(sign(plane.x), 0.0) : vec2(0.0, sign(plane.y));
+    vec2 dir = normalize(mix(normalize(plane), side, 0.6));
+    float bob = uWake * sin(uTime * 0.7 + aSeed.z * 2.0 * PI);
+    vec2 shift = b * (dir * (0.05 + 0.17 * aSeed.y) + (vec2(aSeed.z, aSeed.x) - 0.5) * 0.07)
+               + b * 0.018 * vec2(bob, uWake * cos(uTime * 0.55 + aSeed.y * 2.0 * PI));
+    float piece = (1.0 - b * (0.2 + 0.45 * aSeed.y)) * (1.0 - step(0.6, b * aSeed.z));
+    float spin = b * (aSeed.x - 0.5) * 0.9 * (1.0 - t);
+
+    // patches near the pointer lift toward the viewer
+    vec2 home = plane * PHOTO + shift;
+    vec2 d = home - uPointer.xy;
+    float lift = uPointer.z * exp(-dot(d, d) / 0.04) * 0.42;
 
     // rise toward the viewer but keep the on-screen position: patches grow and
     // overlap their neighbours instead of sliding apart and opening seams
-    float z0 = drift + lift;
-    vec3 onPlane = vec3(plane * (CAM - z0) / CAM, z0);
+    float z0 = b * ((aSeed.y - 0.4) * 0.5 + 0.04 * bob) + lift;
+    vec3 onPlane = vec3(home * (CAM - z0) / CAM, z0);
     vec3 inSpace = uRot * (aFeat * ${CLOUD.toFixed(2)});
     vec3 c = mix(onPlane, inSpace, t);
     c.z += sin(PI * t) * 0.45 * (aSeed.y - 0.35);
 
-    float size = cell * mix(1.0, 1.2, t);
-    vec3 p = c + vec3((aCorner - 0.5) * size, 0.0);
+    float size = mix(cell * PHOTO * piece, cell * 1.2, t);
+    vec2 k = (aCorner - 0.5) * size;
+    float cs = cos(spin), sn = sin(spin);
+    vec3 p = c + vec3(cs * k.x - sn * k.y, sn * k.x + cs * k.y, 0.0);
     vec3 v = p - vec3(0.0, 0.0, CAM);
     float n = 0.1, f = 12.0;
     gl_Position = vec4(CAM * v.x, CAM * v.y, ((f + n) / (n - f)) * v.z + (2.0 * f * n) / (n - f), -v.z);
@@ -72,16 +88,17 @@
     vUv = (aCell + vec2(aCorner.x, 1.0 - aCorner.y)) / uGrid;
     vLocal = aCorner;
     vT = t;
+    vB = b * (1.0 - t);
     vShade = mix(1.0 + 0.2 * z0, clamp(0.72 + 0.32 * c.z, 0.45, 1.12), t);
   }`;
 
   const FS = `#version 300 es
   precision highp float;
-  in vec2 vUv; in vec2 vLocal; in float vT; in float vShade;
+  in vec2 vUv; in vec2 vLocal; in float vT; in float vB; in float vShade;
   uniform sampler2D uTex;
   out vec4 outColor;
   void main() {
-    float r = 0.2 * vT;
+    float r = max(0.2 * vT, 0.12 * step(0.05, vB));
     vec2 q = abs(vLocal - 0.5) - (0.5 - r);
     if (r > 0.0 && length(max(q, 0.0)) > r) discard;
     vec3 col = texture(uTex, vUv).rgb * vShade;

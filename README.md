@@ -51,7 +51,7 @@ Canvas animations pause when they are off screen.
 
 Draws the portrait as a 24x24 grid of image patches in one instanced WebGL2 draw call (no libraries).
 
-- **Pixels:** the patches form the photo. Background patches drift gently toward the viewer, and patches near the mouse lift.
+- **Pixels:** the patches form the photo. Near the edges they break off into loose, slightly rotated pieces that float in place (ragged boundary from a per-patch random threshold), and patches near the mouse lift.
 - **Features:** each patch flies, with a staggered start, to its position in `patch-field.json`. The cloud rotates on its own and can be dragged.
 - Patches rise toward the camera while keeping their screen position, so the photo never opens seams.
 - If WebGL2 or the data fails to load, the plain `<img>` stays visible.
